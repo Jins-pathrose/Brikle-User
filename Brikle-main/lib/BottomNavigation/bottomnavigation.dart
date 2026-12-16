@@ -37,11 +37,11 @@ class CustomBottomNav extends StatelessWidget {
       outlineIcon: Icons.category_outlined,
       label: 'Category',
     ),
-    _NavItemData(
-      icon: Icons.receipt_long_rounded,
-      outlineIcon: Icons.receipt_long_outlined,
-      label: 'Calculate',
-    ),
+    // _NavItemData(
+    //   icon: Icons.receipt_long_rounded,
+    //   outlineIcon: Icons.receipt_long_outlined,
+    //   label: 'Calculate',
+    // ),
     _NavItemData(
       icon: Icons.shopping_cart_rounded,
       outlineIcon: Icons.shopping_cart_outlined,

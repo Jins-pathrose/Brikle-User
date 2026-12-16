@@ -1,6 +1,6 @@
 import 'package:brikle/AddtoCart/View/addtocart_view.dart';
 import 'package:brikle/BottomNavigation/bottomnavigation.dart';
-import 'package:brikle/Calculation/View/calculatiorPage.dart';
+// import 'package:brikle/Calculation/View/calculatiorPage.dart';
 import 'package:brikle/HomePage/Controller/home_provider.dart';
 import 'package:brikle/HomePage/View/homepage.dart';
 import 'package:brikle/Category/View/category_page.dart';
@@ -18,7 +18,7 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  static const int _tabCount = 5;
+  static const int _tabCount = 4; // 5 (Calculate tab commented out for now)
 
   late int _currentIndex;
 
@@ -41,11 +41,11 @@ class _MainScreenState extends State<MainScreen> {
         return const HomeScreen();
       case 1:
         return CategoryPage();
+      // case 2:
+      //   return const MaterialCalculatorScreen();
       case 2:
-        return const MaterialCalculatorScreen();
-      case 3:
         return const CartScreen();
-      case 4:
+      case 3:
         return const ProfileView();
       default:
         return const SizedBox.shrink();

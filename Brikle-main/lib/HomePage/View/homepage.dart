@@ -160,8 +160,7 @@ class _Header extends StatelessWidget {
                   SizedBox(width: Responsive.space(context, 4)),
                   Obx(() {
                     final pincode = controller.deliverToPincode.value.trim();
-                    final hasPincode =
-                        pincode.isNotEmpty &&
+                    final hasPincode = pincode.isNotEmpty &&
                         RegExp(r'^\d+$').hasMatch(pincode);
 
                     return GestureDetector(
@@ -182,9 +181,9 @@ class _Header extends StatelessWidget {
                                   pincode,
                                   style: AppTextStyles.fieldLabel(context)
                                       .copyWith(
-                                        color: AppColors.textDark,
-                                        fontWeight: FontWeight.w600,
-                                      ),
+                                    color: AppColors.textDark,
+                                    fontWeight: FontWeight.w600,
+                                  ),
                                 ),
                               const Icon(Icons.keyboard_arrow_down, size: 16),
                             ],
@@ -369,8 +368,7 @@ class _CarouselSectionState extends State<_CarouselSection> {
         context,
         MaterialPageRoute(
           builder: (_) => ProductDetailScreen(
-            product:
-                product ??
+            product: product ??
                 CategoryProductItem(
                   variantId: 0,
                   materialId: materialId,
@@ -477,181 +475,177 @@ class _CarouselSectionState extends State<_CarouselSection> {
                                   height: double.infinity,
                                   errorBuilder: (_, __, ___) =>
                                       Container(color: AppColors.dotInactive),
-                                    loadingBuilder: (context, child, progress) {
-                                      if (progress == null) return child;
-                                      return Container(
-                                        color: AppColors.fieldFill,
-                                        child: const Center(
-                                          child: SizedBox(
-                                            height: 22,
-                                            width: 22,
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 2,
-                                            ),
+                                  loadingBuilder: (context, child, progress) {
+                                    if (progress == null) return child;
+                                    return Container(
+                                      color: AppColors.fieldFill,
+                                      child: const Center(
+                                        child: SizedBox(
+                                          height: 22,
+                                          width: 22,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
                                           ),
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                  if (item.title.isNotEmpty ||
-                                      item.description.isNotEmpty ||
-                                      item.material != null ||
-                                      item.category != null)
-                                    Positioned(
-                                      left: 0,
-                                      right: 0,
-                                      bottom: 0,
-                                      child: Container(
-                                        padding: EdgeInsets.fromLTRB(
-                                          Responsive.space(context, 16),
-                                          Responsive.space(context, 30),
-                                          Responsive.space(context, 16),
-                                          Responsive.space(context, 12),
-                                        ),
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            begin: Alignment.topCenter,
-                                            end: Alignment.bottomCenter,
-                                            colors: [
-                                              Colors.transparent,
-                                              Colors.black.withOpacity(0.08),
-                                              Colors.black.withOpacity(0.62),
-                                            ],
-                                            stops: const [0.0, 0.35, 1.0],
-                                          ),
-                                        ),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            if (item.title.isNotEmpty)
-                                              Text(
-                                                item.title,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: TextStyle(
-                                                  color: Colors.white,
-                                                  fontSize: titleSize,
-                                                  fontWeight: FontWeight.w700,
-                                                  letterSpacing: 0.1,
-                                                  height: 1.2,
-                                                ),
-                                              ),
-                                            // if (item.description.isNotEmpty)
-                                            //   Padding(
-                                            //     padding: EdgeInsets.only(
-                                            //       top: Responsive.space(
-                                            //         context,
-                                            //         3,
-                                            //       ),
-                                            //     ),
-                                            //     child: Text(
-                                            //       item.description,
-                                            //       // 2 lines instead of 1 —
-                                            //       // this is what actually
-                                            //       // fixes the mid-word
-                                            //       // truncation seen on
-                                            //       // narrower screens.
-                                            //       maxLines: 2,
-                                            //       overflow:
-                                            //           TextOverflow.ellipsis,
-                                            //       style: TextStyle(
-                                            //         color: Colors.white
-                                            //             .withOpacity(0.90),
-                                            //         fontSize: descriptionSize,
-                                            //         fontWeight: FontWeight.w400,
-                                            //         height: 1.3,
-                                            //       ),
-                                            //     ),
-                                            //   ),
-                                            // ── "Shop Now" CTA — only
-                                            // shown when the banner is
-                                            // actually navigable (same
-                                            // guard _onBannerTap itself
-                                            // uses), so it's never shown
-                                            // as a dead-end button.
-                                            if (item.material != null ||
-                                                item.category != null)
-                                              Padding(
-                                                padding: EdgeInsets.only(
-                                                  top: Responsive.space(
-                                                    context,
-                                                    8,
-                                                  ),
-                                                ),
-                                                child: GestureDetector(
-                                                  onTap: () =>
-                                                      _onBannerTap(item),
-                                                  child: Container(
-                                                    padding:
-                                                        EdgeInsets.symmetric(
-                                                          horizontal:
-                                                              Responsive.space(
-                                                                context,
-                                                                14,
-                                                              ),
-                                                          vertical:
-                                                              Responsive.space(
-                                                                context,
-                                                                7,
-                                                              ),
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: Colors.white,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            20,
-                                                          ),
-                                                    ),
-                                                    child: Row(
-                                                      mainAxisSize:
-                                                          MainAxisSize.min,
-                                                      children: [
-                                                        Text(
-                                                          'Shop Now',
-                                                          style: TextStyle(
-                                                            color: AppColors
-                                                                .primaryGreen,
-                                                            fontWeight:
-                                                                FontWeight.w700,
-                                                            fontSize:
-                                                                Responsive.font(
-                                                                  context,
-                                                                  12,
-                                                                ),
-                                                          ),
-                                                        ),
-                                                        SizedBox(
-                                                          width:
-                                                              Responsive.space(
-                                                                context,
-                                                                4,
-                                                              ),
-                                                        ),
-                                                        Icon(
-                                                          Icons
-                                                              .arrow_forward_rounded,
-                                                          size: 14,
-                                                          color: AppColors
-                                                              .primaryGreen,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ),
-                                              ),
-                                          ],
                                         ),
                                       ),
+                                    );
+                                  },
+                                ),
+                                if (item.title.isNotEmpty ||
+                                    item.description.isNotEmpty ||
+                                    item.material != null ||
+                                    item.category != null)
+                                  Positioned(
+                                    left: 0,
+                                    right: 0,
+                                    bottom: 0,
+                                    child: Container(
+                                      padding: EdgeInsets.fromLTRB(
+                                        Responsive.space(context, 16),
+                                        Responsive.space(context, 30),
+                                        Responsive.space(context, 16),
+                                        Responsive.space(context, 12),
+                                      ),
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          begin: Alignment.topCenter,
+                                          end: Alignment.bottomCenter,
+                                          colors: [
+                                            Colors.transparent,
+                                            Colors.black.withOpacity(0.08),
+                                            Colors.black.withOpacity(0.62),
+                                          ],
+                                          stops: const [0.0, 0.35, 1.0],
+                                        ),
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          if (item.title.isNotEmpty)
+                                            Text(
+                                              item.title,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: titleSize,
+                                                fontWeight: FontWeight.w700,
+                                                letterSpacing: 0.1,
+                                                height: 1.2,
+                                              ),
+                                            ),
+                                          // if (item.description.isNotEmpty)
+                                          //   Padding(
+                                          //     padding: EdgeInsets.only(
+                                          //       top: Responsive.space(
+                                          //         context,
+                                          //         3,
+                                          //       ),
+                                          //     ),
+                                          //     child: Text(
+                                          //       item.description,
+                                          //       // 2 lines instead of 1 —
+                                          //       // this is what actually
+                                          //       // fixes the mid-word
+                                          //       // truncation seen on
+                                          //       // narrower screens.
+                                          //       maxLines: 2,
+                                          //       overflow:
+                                          //           TextOverflow.ellipsis,
+                                          //       style: TextStyle(
+                                          //         color: Colors.white
+                                          //             .withOpacity(0.90),
+                                          //         fontSize: descriptionSize,
+                                          //         fontWeight: FontWeight.w400,
+                                          //         height: 1.3,
+                                          //       ),
+                                          //     ),
+                                          //   ),
+                                          // ── "Shop Now" CTA — only
+                                          // shown when the banner is
+                                          // actually navigable (same
+                                          // guard _onBannerTap itself
+                                          // uses), so it's never shown
+                                          // as a dead-end button.
+                                          if (item.material != null ||
+                                              item.category != null)
+                                            Padding(
+                                              padding: EdgeInsets.only(
+                                                top: Responsive.space(
+                                                  context,
+                                                  8,
+                                                ),
+                                              ),
+                                              child: GestureDetector(
+                                                onTap: () => _onBannerTap(item),
+                                                child: Container(
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal:
+                                                        Responsive.space(
+                                                      context,
+                                                      14,
+                                                    ),
+                                                    vertical: Responsive.space(
+                                                      context,
+                                                      7,
+                                                    ),
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                      20,
+                                                    ),
+                                                  ),
+                                                  child: Row(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    children: [
+                                                      Text(
+                                                        'Shop Now',
+                                                        style: TextStyle(
+                                                          color: AppColors
+                                                              .primaryGreen,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          fontSize:
+                                                              Responsive.font(
+                                                            context,
+                                                            12,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                      SizedBox(
+                                                        width: Responsive.space(
+                                                          context,
+                                                          4,
+                                                        ),
+                                                      ),
+                                                      Icon(
+                                                        Icons
+                                                            .arrow_forward_rounded,
+                                                        size: 14,
+                                                        color: AppColors
+                                                            .primaryGreen,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
                                     ),
-                                ],
-                              ),
+                                  ),
+                              ],
                             ),
                           ),
                         ),
-                      );
-                    },
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
@@ -742,7 +736,6 @@ class _CategoriesSection extends StatelessWidget {
                         // stay stuck on whatever category was last opened.
                         controller.resetAfterCategoryVisit();
                       },
-
                       child: Container(
                         width: cardWidth * scale,
                         height: cardHeight * scale,
@@ -766,7 +759,8 @@ class _CategoriesSection extends StatelessWidget {
                                 height: imageBoxHeight * scale,
                                 padding: EdgeInsets.all(7 * scale),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xFFE6F7E6),
+                                  color:
+                                      const Color.fromARGB(255, 243, 255, 243),
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: ClipRRect(
@@ -962,9 +956,8 @@ class _TopDealsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Obx(() {
-      final activeDeals = controller.topDeals
-          .where((d) => !d.isExpired)
-          .toList();
+      final activeDeals =
+          controller.topDeals.where((d) => !d.isExpired).toList();
 
       if (activeDeals.isEmpty) {
         return const SizedBox.shrink();
@@ -1532,9 +1525,8 @@ void _showPincodeSheet(BuildContext context, HomeController controller) {
                 return const SizedBox.shrink();
 
               final isServiceable = controller.isPincodeServiceable.value;
-              final color = isServiceable
-                  ? AppColors.primaryGreen
-                  : AppColors.errorRed;
+              final color =
+                  isServiceable ? AppColors.primaryGreen : AppColors.errorRed;
 
               return Container(
                 padding: const EdgeInsets.symmetric(
